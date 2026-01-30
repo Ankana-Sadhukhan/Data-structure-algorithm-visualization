@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algorithm & Data Structure Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Algorithm & Data Structure Visualizer</h1>
+        <p class="subtitle">Learn how algorithms and data structures work step-by-step!</p>
+        
+        <div class="input-section">
+            <!-- ALGORITHM vs DATA STRUCTURE TOGGLE -->
+            <div class="toggle-section">
+                <h2>Choose Category:</h2>
+                <div class="toggle-buttons">
+                    <button class="toggle-btn active" onclick="switchCategory('algorithm')">🔍 Graph Algorithms</button>
+                    <button class="toggle-btn" onclick="switchCategory('datastructure')">📦 Data Structures</button>
+                </div>
+            </div>
+
+            <!-- ================ ALGORITHMS SECTION ================ -->
+            <div id="algorithmSection" class="category-section">
+                <h2>📊 Graph Algorithms</h2>
+                
+                <!-- Algorithm Selection -->
+                <div class="input-group">
+                    <label for="algoSelect"><strong>Select Algorithm:</strong></label>
+                    <select id="algoSelect" onchange="updateAlgoInfo()">
+                        <option value="">-- Choose Algorithm --</option>
+                        <option value="bfs">🔵 BFS (Breadth-First Search)</option>
+                        <option value="dfs">🔴 DFS (Depth-First Search)</option>
+                        <option value="dijkstra">⚡ Dijkstra's Algorithm</option>
+                        <option value="astar">⭐ A* Algorithm</option>
+                        <option value="bellmanford">📍 Bellman-Ford Algorithm</option>
+                        <!-- <option value="floydwarshall">🌐 Floyd-Warshall Algorithm</option>
+                        <option value="bidirectional">⬌ Bidirectional Search</option> -->
+                        <option value="kruskal">🌳 Kruskal's MST</option>
+                        <!-- <option value="prim">🌲 Prim's MST</option>-->
+                        <option value="kahn">📋 Kahn's Algorithm (Topological)</option>
+                    </select>
+                </div>
+
+                <!-- Algorithm Info Box -->
+                <div class="info-box" id="algoInfoBox">
+                    <h3 id="algoName">Select an algorithm to learn</h3>
+                    <p id="algoDescription"></p>
+                    
+                    <!-- Graph Type Info -->
+                    <div class="graph-type-info" id="graphTypeInfo">
+                        <h4>📌 Graph Type Required:</h4>
+                        <p id="graphTypeText"></p>
+                    </div>
+
+                    <!-- Why Use -->
+                    <div class="why-info" id="whyInfo">
+                        <h4>💡 Why Use This?</h4>
+                        <p id="whyText"></p>
+                    </div>
+
+                    <!-- Complexity -->
+                    <div class="complexity-info">
+                        <span id="algoComplexity"></span>
+                    </div>
+
+                    <!-- Formula -->
+                    <div class="formula-box" id="formulaBox">
+                        <h4>🧮 Formula/Logic:</h4>
+                        <pre id="formulaText"></pre>
+                    </div>
+
+                    <!-- Key Steps -->
+                    <ul id="algoRules"></ul>
+                </div>
+
+                <!-- Graph Input -->
+                <div class="input-group">
+                    <label for="graphInput"><strong>📝 Enter Graph:</strong></label>
+                    <div id="formatGuide" class="format-guide"></div>
+                </div>
+                <div class="input-group">
+                    <textarea id="graphInput" rows="6" placeholder="Enter graph here..."></textarea>
+                    <small id="exampleText"></small>
+                </div>
+
+                <!-- Start Node -->
+                <div class="input-group">
+                    <label for="startNode"><strong>🚀 Start Node:</strong></label>
+                    <input type="text" id="startNode" placeholder="e.g., A" maxlength="10">
+                </div>
+
+                <!-- Goal Node (Hidden by default) -->
+                <div id="goalNodeContainer" class="input-group" style="display: none;">
+                    <label for="goalNode"><strong>🎯 Goal Node (Required for this algorithm):</strong></label>
+                    <input type="text" id="goalNode" placeholder="e.g., D" maxlength="10">
+                    <small id="goalNodeReason"></small>
+                </div>
+
+                <button class="run-btn" onclick="runAlgorithm()">▶️ Run Algorithm</button>
+            </div>
+
+            <!-- ================ DATA STRUCTURES SECTION ================ -->
+            <div id="datastructureSection" class="category-section" style="display: none;">
+                <h2>📦 Data Structures</h2>
+                
+                <!-- Data Structure Selection -->
+                <div class="input-group">
+                    <label for="dsSelect"><strong>Select Data Structure:</strong></label>
+                    <select id="dsSelect" onchange="updateDSInfo()">
+                        <option value="">-- Choose Data Structure --</option>
+                        <option value="array">📋 Array</option>
+                        <option value="linkedlist">🔗 Linked List</option>
+                        <option value="stack">📚 Stack (LIFO)</option>
+                        <option value="queue">🚶 Queue (FIFO)</option>
+                    </select>
+                </div>
+
+                <!-- Data Structure Info Box -->
+                <div class="info-box" id="dsInfoBox">
+                    <h3 id="dsName">Select a data structure to learn</h3>
+                    <p id="dsDescription"></p>
+                    <div class="complexity-info">
+                        <span id="dsComplexity"></span>
+                    </div>
+                    <ul id="dsOperations"></ul>
+                </div>
+
+                <!-- Data Structure Input -->
+                <div class="input-group">
+                    <label for="dsInput"><strong>📝 Enter Data (comma-separated):</strong></label>
+                    <input type="text" id="dsInput" placeholder="e.g., 10, 20, 30, 40, 50">
+                    <small>Enter numbers separated by commas</small>
+                </div>
+
+                <!-- Operations -->
+                <div class="input-group">
+                    <label><strong>🛠️ Operations:</strong></label>
+                    <div class="operation-buttons" id="operationButtons"></div>
+                </div>
+
+                <button class="run-btn" onclick="initDataStructure()">▶️ Create Structure</button>
+            </div>
+        </div>
+
+        <!-- ================ VISUALIZATION SECTION ================ -->
+        <div class="visualization-section">
+            <div class="canvas-area">
+                <h3>📺 Visualization</h3>
+                <div id="visualizationCanvas"></div>
+            </div>
+
+            <div class="info-panel">
+                <div class="step-info">
+                    <h3>📍 Current Step</h3>
+                    <p id="stepCounter">Step: 0 / 0</p>
+                </div>
+
+                <div class="step-description">
+                    <h3>📖 What's Happening</h3>
+                    <p id="stepDescription">Click "Run Algorithm" or "Create Structure" to start</p>
+                </div>
+
+                <!-- Step Logic Box -->
+                <div class="step-logic" id="stepLogicBox">
+                    <h3>⚙️ Step Logic</h3>
+                    <pre id="stepLogicText"></pre>
+                </div>
+
+                <div class="state-info">
+                    <h3>🔍 Current State</h3>
+                    <div id="stateDisplay"></div>
+                </div>
+
+                <div class="result-panel" id="resultPanel" style="display: none;">
+                    <h3>✅ Final Result</h3>
+                    <p id="resultContent"></p>
+                </div>
+
+                <div class="controls">
+                    <button onclick="previousStep()" class="control-btn">⬅️ Previous</button>
+                    <button onclick="nextStep()" class="control-btn">Next ➡️</button>
+                    <button onclick="resetVisualization()" class="control-btn">🔄 Reset</button>
+                </div>
+
+                <div class="legend">
+                    <h3>🎨 Legend</h3>
+                    <div class="legend-item">
+                        <span class="legend-color active"></span>
+                        <span>Currently Processing</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color visited"></span>
+                        <span>Already Visited</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color unvisited"></span>
+                        <span>Not Yet Visited</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-color goal"></span>
+                        <span>Goal Node</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
